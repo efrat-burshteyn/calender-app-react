@@ -1,12 +1,12 @@
 import { useState } from "react";
+import { useAddEventMutation } from "../app/eventsApi";
 
 export default function EventForm({ selectedDate }) {
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
 
   // TODO 4: החליפי את שתי השורות הבאות ב-useAddEventMutation
-  const isLoading = false;
-  const isError = false;
+  const [addEvent, { isLoading, isError }] = useAddEventMutation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,8 +19,15 @@ export default function EventForm({ selectedDate }) {
       end: new Date(`${selectedDate}T10:00`).toISOString(),
     };
 
-    // TODO 4: שלחי את newEvent לשרת, ולאחר הצלחה נקי את השדה והציגי הודעה
-    console.log(newEvent);
+    // TODO 4: שלחי את newEvent לשרת, ולאחר הצלחה נקי את השדה 
+    // והציגי הודעה
+    try{
+      await addEvent(newEvent).unwrap();
+      seTitle("");
+      setMassage("האירוע נוסף ✔");
+    }
+    catch(err){};
+    
   };
 
   return (
