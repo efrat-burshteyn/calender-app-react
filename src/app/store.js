@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { eventsApi } from "../events/eventsApi";
+import { eventsApi } from "../app/eventsApi";
 
 export const store = configureStore({
     reducer: {

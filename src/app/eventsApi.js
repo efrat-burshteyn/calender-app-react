@@ -13,13 +13,13 @@ export const eventsApi = createApi({
  endpoints: builder1 => ({
         // GET get all
         getEvents: builder1.query({
-            query: () => '', // המשך כתובת בשרת
+            query: () => '/events', // המשך כתובת בשרת
             providesTags: [{ type: "Events", id: 'LIST' }] // סימון רשימת האירועים במטמון
         }),
         // POST add
-        addEvente: builder1.mutation({
+        addEvent: builder1.mutation({
             query: (newE) => ({
-                url: '',
+                url: '/events',
                 method: 'POST',
                 body: newE
             }),
@@ -30,6 +30,6 @@ export const eventsApi = createApi({
 });
 // ייצוא ה-hooks של RTK Query לשימוש ברכיבים
 export const {
-    useGetAllEventsQuery,
-    useAddEventsMutation,
+    useGetEventsQuery,
+    useAddEventMutation,
 } = eventsApi;
